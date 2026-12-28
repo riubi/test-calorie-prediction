@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+TASK.md
+scratch/
+
+# данные скачиваются отдельно, в репо только структура папки
+data/*
+!data/README.md
+!data/images/
+data/images/*
+!data/images/.gitkeep
+
+# веса сравнительных запусков, нужна только итоговая модель
+models/no_*.pt

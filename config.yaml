@@ -1,0 +1,39 @@
+# данные
+DATA_DIR: data
+CACHE_DIR: data/images_small      # уменьшенные копии фото, создаются сами
+VAL_SIZE: 0.15
+SERIES_GAP: 300                   # секунд, больше уже другая тарелка
+DROP_TRAIN:                       # ошибки разметки, есть в EDA
+  - dish_1560974769               # масса 3 кг
+  - dish_1556575700               # на пустой тарелке помидоры
+
+# модель
+IMAGE_MODEL: resnet18.a1_in1k
+TEXT_MODEL: sentence-transformers/paraphrase-MiniLM-L3-v2
+FREEZE_EMBEDDINGS: false          # таблица слов в BERT, с заморозкой val хуже
+HIDDEN_DIM: 256
+DROPOUT: 0.2
+USE_IMAGE: true
+USE_TEXT: true
+USE_MASS: true
+MASS_SCALE: 200.0                 # граммы, примерно средняя порция
+
+# обучение
+SEED: 42
+IMAGE_SIZE: [192, 256]            # высота, ширина
+MAX_TOKENS: 192
+BATCH_SIZE: 16
+EPOCHS: 12
+IMAGE_LR: 0.0003
+TEXT_LR: 0.0001
+CLASSIFIER_LR: 0.001
+WEIGHT_DECAY: 0.01
+WARMUP: 0.1                       # доля шагов на разогрев lr
+EMA_DECAY: 0.99                   # усреднение весов
+LIMIT: null                       # для быстрой проверки можно взять, например, 100 блюд
+NUM_WORKERS: 0
+DEVICE: auto
+
+# результаты
+MODEL_PATH: models/calorie_model.pt
+HISTORY_PATH: results/history.csv

@@ -1,0 +1,6 @@
+настройки,отличия от config.yaml,val_mae
+ResNet-18 (итоговая),,33.3
+EfficientNet-B0,IMAGE_MODEL=efficientnet_b0.ra_in1k,36.2
+таблица слов заморожена,FREEZE_EMBEDDINGS=true,37.1
+"таблица слов заморожена, фото 240x320","FREEZE_EMBEDDINGS=true, IMAGE_SIZE=[240, 320]",37.2
+"таблица слов заморожена, lr энкодеров в 3 раза меньше","FREEZE_EMBEDDINGS=true, IMAGE_LR=0.0001, TEXT_LR=0.00003",38.2
